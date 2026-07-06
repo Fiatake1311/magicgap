@@ -3,6 +3,28 @@
   "block.examplemod.example_block": "Example Block",
   "item.examplemod.example_item": "Example Item",
 
+  "item.examplemod.magic_bottle": "Magic Bottle",
+  "tooltip.examplemod.magic_bottle.count": "§bCaptured Mobs: %s / %s§r",
+  "tooltip.examplemod.magic_bottle.more": "+ %s more mobs...",
+
+  "message.examplemod.captured": "Captured %s. (%s/%s)",
+  "message.examplemod.bottle_full": "§cThis Magic Bottle is full! (128/128)§r",
+  "message.examplemod.immobilized_start": "You have fallen! Immobilized for 5 minutes...",
+  "message.examplemod.immobilized_end": "You have recovered and may move again.",
+  "message.examplemod.trap.not_ghost": "Only Ghosts can enter a Magic Bottle.",
+  "message.examplemod.trap.no_bottle": "No empty Magic Bottle nearby.",
+  "message.examplemod.trap.enter": "You slip inside the Magic Bottle.",
+  "message.examplemod.trap.exit": "You climb out of the Magic Bottle.",
+
+  "commands.examplemod.ghost.join": "You are now a Ghost.",
+  "commands.examplemod.ghost.leave": "You are now a Human.",
+  "commands.examplemod.ghost.already_ghost": "You are already a Ghost.",
+  "commands.examplemod.ghost.already_human": "You are already a Human.",
+
+  "key.categories.examplemod": "Example Mod",
+  "key.examplemod.trap": "Enter/Exit Magic Bottle",
+  "key.examplemod.telekinesis": "Toggle Telekinesis",
+
   "examplemod.configuration.title": "Example Mod Configs",
   "examplemod.configuration.section.examplemod.common.toml": "Example Mod Configs",
   "examplemod.configuration.section.examplemod.common.toml.title": "Example Mod Configs",

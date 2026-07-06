@@ -54,6 +54,10 @@ public class ExampleMod {
     public static final DeferredItem<Item> EXAMPLE_ITEM = ITEMS.registerSimpleItem("example_item", new Item.Properties().food(new FoodProperties.Builder()
             .alwaysEdible().nutrition(1).saturationModifier(2f).build()));
 
+    // The Magic Bottle: captures/releases Ghost-class mobs and can hold a trapped Ghost player.
+    public static final DeferredItem<Item> MAGIC_BOTTLE = ITEMS.register("magic_bottle",
+            () -> new com.example.examplemod.ghost.MagicBottleItem(new Item.Properties().stacksTo(1)));
+
     // Creates a creative tab with the id "examplemod:example_tab" for the example item, that is placed after the combat tab
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.examplemod")) //The language key for the title of your CreativeModeTab
@@ -61,6 +65,7 @@ public class ExampleMod {
             .icon(() -> EXAMPLE_ITEM.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(EXAMPLE_ITEM.get()); // Add the example item to the tab. For your own tabs, this method is preferred over the event
+                output.accept(MAGIC_BOTTLE.get());
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
@@ -75,6 +80,12 @@ public class ExampleMod {
         ITEMS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
+
+        // Register the Ghost system's Attachment Types and the Magic Bottle's Data Components
+        com.example.examplemod.ghost.ModAttachments.register(modEventBus);
+        com.example.examplemod.ghost.ModDataComponents.register(modEventBus);
+        // Register the telekinesis system's Attachment Types
+        com.example.examplemod.phy.PhyAttachments.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.
