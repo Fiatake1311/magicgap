@@ -58,6 +58,10 @@ public class ExampleMod {
     public static final DeferredItem<Item> MAGIC_BOTTLE = ITEMS.register("magic_bottle",
             () -> new com.example.examplemod.ghost.MagicBottleItem(new Item.Properties().stacksTo(1)));
 
+    // The Holy Thread: mark 4 corners to raise a monster-proof containment zone.
+    public static final DeferredItem<Item> HOLY_THREAD = ITEMS.register("holy_thread",
+            () -> new com.example.examplemod.holy.HolyThreadItem(new Item.Properties().stacksTo(16)));
+
     // Creates a creative tab with the id "examplemod:example_tab" for the example item, that is placed after the combat tab
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.examplemod")) //The language key for the title of your CreativeModeTab
@@ -66,6 +70,7 @@ public class ExampleMod {
             .displayItems((parameters, output) -> {
                 output.accept(EXAMPLE_ITEM.get()); // Add the example item to the tab. For your own tabs, this method is preferred over the event
                 output.accept(MAGIC_BOTTLE.get());
+                output.accept(HOLY_THREAD.get());
             }).build());
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.

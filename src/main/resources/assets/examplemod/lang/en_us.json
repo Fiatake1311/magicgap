@@ -4,6 +4,13 @@
   "item.examplemod.example_item": "Example Item",
 
   "item.examplemod.magic_bottle": "Magic Bottle",
+  "item.examplemod.holy_thread": "Holy Thread",
+  "message.examplemod.holy.corner": "Corner [%s/%s] set...",
+  "message.examplemod.holy.duplicate": "That corner is already marked.",
+  "message.examplemod.holy.invalid": "Those 4 points don't form a valid convex zone. Try again.",
+  "message.examplemod.holy.active": "Containment Zone active!",
+  "message.examplemod.holy.deny": "§cYou do not own this Holy Thread zone!",
+  "message.examplemod.holy.cancelled": "Containment Zone deactivated. Holy Thread refunded.",
   "tooltip.examplemod.magic_bottle.count": "§bCaptured Mobs: %s / %s§r",
   "tooltip.examplemod.magic_bottle.more": "+ %s more mobs...",
 
